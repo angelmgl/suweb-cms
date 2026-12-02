@@ -11,8 +11,8 @@ class EvidenceRedaction(unittest.TestCase):
   self.assertNotIn(token,serialized);self.assertNotIn('/draft-preview/',serialized)
   parsed=json.loads(clean['result']['content'][0]['text']);self.assertEqual(parsed['data']['revision'],'b'*64);self.assertEqual(parsed['data']['link']['id'],1)
  def test_native_credentials_and_plain_preview_diagnostics_are_redacted(self):
-  clean=clients.sanitize('ruweb_mcp_fixture-secret http://127.0.0.1:8022/draft-preview/abc123 /draft-preview/abc123',['private fixture secret'])
-  self.assertNotIn('ruweb_mcp_',clean);self.assertNotIn('abc123',clean)
+  clean=clients.sanitize('suweb_mcp_fixture-secret http://127.0.0.1:8022/draft-preview/abc123 /draft-preview/abc123',['private fixture secret'])
+  self.assertNotIn('suweb_mcp_',clean);self.assertNotIn('abc123',clean)
  def test_nonsecret_token_named_source_paths_keep_checksum_identity(self):
   hashes={'app/Models/McpApiKey.php':'c'*64,'app/Services/Security/PasswordRecovery.php':'d'*64,'tests/E2E/phase-nine-clients.py':'e'*64}
   self.assertEqual(clients.sanitize(hashes,[]),hashes)

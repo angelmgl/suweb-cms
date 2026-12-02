@@ -3,9 +3,9 @@ It writes into each active copy's own storage, which that run retains before gua
 New runs use the integrated runner fingerprint and do not require this observer.
 """
 import pathlib,hashlib,json,time
-root=pathlib.Path('/private/var/folders/88/zkqjgk4x2911mq910dsjlzg40000gn/T');source=pathlib.Path('/Users/alemanydev/Developer/ruweb-cms');seen=set();end=time.time()+900
+root=pathlib.Path('/private/var/folders/88/zkqjgk4x2911mq910dsjlzg40000gn/T');source=pathlib.Path('/Users/alemanydev/Developer/suweb-cms');seen=set();end=time.time()+900
 while time.time()<end:
- for app in root.glob('ruweb-phase11-accum-*/app'):
+ for app in root.glob('suweb-phase11-accum-*/app'):
   if app in seen or not(app/'.env').exists():continue
   files={str(p.relative_to(app)):hashlib.sha256(p.read_bytes()).hexdigest() for d in ['app','config','resources','routes','database','lang','public/build']for p in (app/d).rglob('*')if p.is_file()}
   diffs=[]

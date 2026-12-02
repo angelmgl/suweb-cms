@@ -1,6 +1,6 @@
 ---
 name: create-page
-description: Creates a new public page in the ruweb-cms starter — slug, template, sections, media and SEO — following the page and content-model contracts. Use when the user asks for a new page or landing ("add an About page", "necesito una página de servicios"), or to add sections to a page that does not exist yet.
+description: Creates a new public page in the suweb-cms starter — slug, template, sections, media and SEO — following the page and content-model contracts. Use when the user asks for a new page or landing ("add an About page", "necesito una página de servicios"), or to add sections to a page that does not exist yet.
 ---
 
 # Create A Page

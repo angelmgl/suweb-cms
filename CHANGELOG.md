@@ -6,7 +6,12 @@ Este changelog empieza **desde el primer snapshot funcional** del proyecto y se 
 - Regla práctica: **MINOR** para features/cambios funcionales, **PATCH** para fixes/docs/ajustes menores.
 - Nota: el commit raíz `4c90c74` sólo creó `.gitignore`/`README` (scaffolding), por eso no se considera un “release” funcional.
 
-## 1.3.2 - 2026-10-11
+## 1.3.3 - 2026-12-02
+
+- El proyecto independiente se identifica como Suweb en el instalador, el panel y la configuración inicial.
+- Las claves MCP y los respaldos nuevos usan el nombre Suweb. Los respaldos del proyecto anterior siguen siendo compatibles.
+
+## 1.3.2 - 2026-10-11 (6f27714)
 
 - Las pruebas declaran el perfil requerido por los editores visuales y ejecutan los contratos compartidos en Full y Essential, sin imponer un perfil global ni depender de la elección local del proyecto.
 - Los contratos de Git usan repositorios privados temporales; las verificaciones de assets usan fixtures de Vite y conservan la cobertura de convenciones, perfiles y aislamiento sin depender del historial ni del build local.

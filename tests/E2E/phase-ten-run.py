@@ -4,7 +4,7 @@ Actions: init, upgrade, transitions, import-current, restore-old, rollback, clea
 """
 import base64,hashlib,io,json,os,re,secrets,shutil,signal,socket,subprocess,sys,tarfile,tempfile,time,urllib.request,urllib.error,zipfile
 from pathlib import Path
-STATE=Path('/tmp/ruweb-phase10-state.json');source=Path.cwd().resolve();action=sys.argv[1] if len(sys.argv)>1 else 'init'
+STATE=Path('/tmp/suweb-phase10-state.json');source=Path.cwd().resolve();action=sys.argv[1] if len(sys.argv)>1 else 'init'
 def private(path,value):path.write_text(value);path.chmod(0o600)
 def run(cmd,app,env=None):
  r=subprocess.run(cmd,cwd=app['copy'],env=os.environ|app['env']|(env or {}),capture_output=True,text=True)
@@ -48,7 +48,7 @@ if action=='init':
  for port in [8018,8019]:
   with socket.socket() as probe:assert probe.connect_ex(('127.0.0.1',port))!=0,'Fixture port occupied'
  assert subprocess.check_output(['git','show','f337e7d:VERSION'],text=True).strip()=='0.47.0'
- root=Path(tempfile.mkdtemp(prefix='ruweb-phase10-'));root.chmod(0o700);state={'run':str(root),'source':str(source),'old_ref':subprocess.check_output(['git','rev-parse','f337e7d'],text=True).strip(),'candidate_ref':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'original_env_sha256':hashlib.sha256((source/'.env').read_bytes()).hexdigest(),'apps':{},'checks':[]}
+ root=Path(tempfile.mkdtemp(prefix='suweb-phase10-'));root.chmod(0o700);state={'run':str(root),'source':str(source),'old_ref':subprocess.check_output(['git','rev-parse','f337e7d'],text=True).strip(),'candidate_ref':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'original_env_sha256':hashlib.sha256((source/'.env').read_bytes()).hexdigest(),'apps':{},'checks':[]}
  private(STATE,json.dumps(state))
  creds={}
  for line in (source/'.env').read_text().splitlines():
@@ -58,7 +58,7 @@ if action=='init':
  for name,port in [('existing',8018),('fresh',8019)]:
   copy=root/name;storage=root/(name+'-storage');copy.mkdir();storage.mkdir()
   for part in ['app/public','framework/cache/data','framework/sessions','framework/views','logs']:(storage/part).mkdir(parents=True,exist_ok=True)
-  app={'copy':str(copy),'storage':str(storage),'port':port,'database':'ruweb_phase0_'+secrets.token_hex(6)};app['env']={'PHASE0_DATABASE':app['database'],'PHASE0_STORAGE':str(storage),'PHASE10_PORT':str(port)};state['apps'][name]=app;private(STATE,json.dumps(state))
+  app={'copy':str(copy),'storage':str(storage),'port':port,'database':'suweb_phase0_'+secrets.token_hex(6)};app['env']={'PHASE0_DATABASE':app['database'],'PHASE0_STORAGE':str(storage),'PHASE10_PORT':str(port)};state['apps'][name]=app;private(STATE,json.dumps(state))
   if name=='existing':
    data=subprocess.check_output(['git','archive',state['old_ref']]);tarfile.open(fileobj=io.BytesIO(data)).extractall(copy);(copy/'tests/E2E').mkdir(parents=True,exist_ok=True)
   else:copy_candidate(app)
@@ -71,7 +71,7 @@ if action=='init':
  shutil.copytree(Path(old['storage'])/'app/public',root/'rollback-uploads');print(control(old,'keys'));start(old);start(state['apps']['fresh']);private(STATE,json.dumps(state))
  record(state,'initial-artifacts',{'old_ref':state['old_ref'],'candidate_ref':state['candidate_ref'],'old_snapshot_sha256':hashlib.sha256(Path(archive).read_bytes()).hexdigest(),'rollback_db_sha256':state['dump_sha256'],'original_env_unchanged':True,'fresh_install_real':True});print('PASS old artifact and clean candidate installation started')
 else:
- state=json.loads(STATE.read_text());assert Path(state['source'])==source;assert re.fullmatch(r'ruweb-phase10-[\w-]+',Path(state['run']).name);old=state['apps']['existing'];fresh=state['apps']['fresh']
+ state=json.loads(STATE.read_text());assert Path(state['source'])==source;assert re.fullmatch(r'suweb-phase10-[\w-]+',Path(state['run']).name);old=state['apps']['existing'];fresh=state['apps']['fresh']
  if action=='upgrade':
   stop(old);copy_candidate(old);before=manifest(old);print(control(old,'migrate'));after=manifest(old);assert before==after,'Migration changed portable baseline';print(control(old,'migrate'));assert manifest(old)==after
   run(['npm','run','build'],old);print(control(old,'cache'));print(control(old,'keys'));start(old);record(state,'upgrade-manifest',after);print('PASS actual existing database migrated twice, baseline identical')

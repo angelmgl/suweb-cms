@@ -145,7 +145,7 @@ The project may define the visual style applied by the semantic emphasis—typef
 
 ### Context-Scoped Rich Text With TinyMCE
 
-Paragraphs and other running-text fields should use a WYSIWYG editor by default so the client can apply appropriate inline formatting without writing markup. Ruweb projects must install and use TinyMCE as the standard rich-text library rather than implementing ad hoc `contenteditable` editors for ordinary rich text.
+Paragraphs and other running-text fields should use a WYSIWYG editor by default so the client can apply appropriate inline formatting without writing markup. Suweb projects must install and use TinyMCE as the standard rich-text library rather than implementing ad hoc `contenteditable` editors for ordinary rich text.
 
 This is a context-scoped editor, not an unrestricted document builder. Every TinyMCE instance must be configured for the content and public component it controls.
 
@@ -161,7 +161,7 @@ Requirements:
 8. Keep TinyMCE synchronized with its underlying form field so live preview, dirty-state tracking, asynchronous saves, validation, and multilanguage warnings work exactly as they do for native controls.
 9. Make validation errors and translation warnings visually discoverable at the editor container and through every ancestor accordion and tab.
 10. Preserve keyboard access, visible focus, labels, descriptive help, and the normal editor leave-warning behavior.
-11. Reuse named TinyMCE presets across equivalent field types so formatting behavior remains consistent throughout Ruweb projects.
+11. Reuse named TinyMCE presets across equivalent field types so formatting behavior remains consistent throughout Suweb projects.
 12. If it is unclear whether a field should be rich text or which formatting actions the public design supports, stop and ask the project owner before exposing the editor or additional toolbar controls.
 
 Example: a homepage hero description may use a `short-description` preset with bold and italic, while image insertion remains unavailable because images are managed by the section's dedicated Media Library field.

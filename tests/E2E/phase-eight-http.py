@@ -7,7 +7,7 @@ from pathlib import Path
 storage=Path(os.environ['PHASE0_STORAGE']); profile=os.environ['PHASE8_PROFILE']; base=os.environ.get('PHASE8_BASE','http://127.0.0.1:8018')
 assert urllib.parse.urlparse(base).hostname in ('127.0.0.1','localhost')
 manifest=json.loads((storage/'manifest.json').read_text())
-assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}',os.environ['PHASE0_DATABASE']) and manifest['database']==os.environ['PHASE0_DATABASE']
+assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}',os.environ['PHASE0_DATABASE']) and manifest['database']==os.environ['PHASE0_DATABASE']
 assert profile in ('full','essential') and not Path('public/hot').exists()
 fixture_path=storage/'phase-eight-fixture.json'; results_path=storage/'phase-eight-http-results.json'
 def request(path,data=None,key='custom-code',method=None):

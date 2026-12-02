@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_PACKAGE); const storage=process.env.PHASE0_STORAGE,base='http://127.0.0.1:8018';
 const fixture=JSON.parse(fs.readFileSync(path.join(storage,'phase-seven-fixture.json'))); const stage=process.env.PHASE7_STAGE||fixture.stage;
-const manifest=JSON.parse(fs.readFileSync(path.join(storage,'manifest.json'))); assert.equal(manifest.database,process.env.PHASE0_DATABASE); assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database)); assert(!fs.existsSync('public/hot'));
+const manifest=JSON.parse(fs.readFileSync(path.join(storage,'manifest.json'))); assert.equal(manifest.database,process.env.PHASE0_DATABASE); assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database)); assert(!fs.existsSync('public/hot'));
 (async()=>{const browser=await chromium.launch({headless:true}); const context=await browser.newContext(); const page=await context.newPage();const errors=[],scripts=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.resourceType()==='script')scripts.push(new URL(r.url()).pathname)});await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await context.addInitScript(()=>{window.e2eAttack=false});
 try{
  if(stage==='full-ui'){

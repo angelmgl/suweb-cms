@@ -21,7 +21,7 @@ function injectCss() {
         .leaflet-control-attribution a { color: #38bdf8; }
         .leaflet-bar a { background: #141414; color: #e5e7eb; border-color: rgba(255,255,255,.1); }
         .leaflet-bar a:hover { background: #1f1f1f; }
-        .ruweb-map-pin { color: #0ea5e9; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+        .suweb-map-pin { color: #0ea5e9; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
     `;
     document.head.appendChild(style);
     cssInjected = true;
@@ -29,7 +29,7 @@ function injectCss() {
 
 // Inline SVG pin: avoids shipping Leaflet's PNG marker images through the bundler.
 const pinIcon = L.divIcon({
-    className: 'ruweb-map-pin',
+    className: 'suweb-map-pin',
     iconSize: [28, 40],
     iconAnchor: [14, 40],
     html: '<svg viewBox="0 0 28 40" width="28" height="40" xmlns="http://www.w3.org/2000/svg">'

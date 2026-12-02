@@ -12,7 +12,7 @@ final class SettingDefaults
     public static function all(): array
     {
         return [
-            ['key' => 'site_name',              'value' => 'Rüweb', 'type' => 'string', 'group' => 'general', 'options' => null],
+            ['key' => 'site_name',              'value' => 'Suweb', 'type' => 'string', 'group' => 'general', 'options' => null],
             ['key' => 'site_description',       'value' => 'Un CMS ligero y extensible para comenzar rápido.', 'type' => 'text',   'group' => 'general', 'options' => null],
             ['key' => 'site_logo',              'value' => null,               'type' => 'media',  'group' => 'general', 'options' => null],
             ['key' => 'site_favicon',           'value' => null,               'type' => 'media',  'group' => 'general', 'options' => null],

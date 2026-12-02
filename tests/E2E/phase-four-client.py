@@ -1,6 +1,6 @@
 import json,os,re,shutil,subprocess
 from pathlib import Path
-storage=Path(os.environ['PHASE0_STORAGE']); database=os.environ['PHASE0_DATABASE']; s={'copy':str(Path.cwd())}; run=storage;m=json.loads((storage/'manifest.json').read_text());assert m['database']==database and re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', database)
+storage=Path(os.environ['PHASE0_STORAGE']); database=os.environ['PHASE0_DATABASE']; s={'copy':str(Path.cwd())}; run=storage;m=json.loads((storage/'manifest.json').read_text());assert m['database']==database and re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', database)
 home=run/'phase-four-client-home';home.mkdir(exist_ok=True)
 # Ephemeral client home contains only existing authentication plus this run's single MCP server.
 auth=Path.home()/'.codex/auth.json'
@@ -33,5 +33,5 @@ assert all(item['status']=='completed' for item in items if item['tool']!='pages
 denials=[item for item in items if item['tool']=='pages_publish']
 assert denials and all(item['status']=='failed' and 'This key does not allow this operation.' in json.dumps(item['error']) for item in denials)
 evidence=json.dumps({'model':'gpt-6.1-sol','client':'Codex CLI','ephemeral_config':True,'tools':items,'final':data},indent=2)
-assert m['operator_key'] not in evidence and 'ruweb_mcp_' not in evidence and '/preview/' not in evidence
+assert m['operator_key'] not in evidence and 'suweb_mcp_' not in evidence and '/preview/' not in evidence
 (storage/'phase-four-client-results.json').write_text(evidence)

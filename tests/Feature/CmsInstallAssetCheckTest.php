@@ -15,7 +15,7 @@ class CmsInstallAssetCheckTest extends TestCase
         parent::setUp();
 
         $this->originalPublicPath = public_path();
-        $this->tempPublicPath = sys_get_temp_dir() . '/ruweb-public-' . uniqid();
+        $this->tempPublicPath = sys_get_temp_dir() . '/suweb-public-' . uniqid();
         mkdir($this->tempPublicPath . '/build', 0755, true);
         $this->app->usePublicPath($this->tempPublicPath);
     }

@@ -134,7 +134,7 @@ class ContactSettingsTest extends TestCase
         Setting::set('footer_tagline', '<p>Hacemos sitios <strong>rápidos</strong>.</p>');
         Setting::set('footer_copyright', '© {year} {site}');
         Setting::set('footer_credit_enabled', '1');
-        Setting::set('footer_credit', '<p>Desarrollado por <a href="https://ruweb.dev" target="_blank">Rüweb</a></p>');
+        Setting::set('footer_credit', '<p>Desarrollado por <a href="https://suweb.dev" target="_blank">Suweb</a></p>');
         Setting::set('header_cta_enabled', '1');
         Setting::set('header_cta_label', 'Pedir presupuesto');
         Setting::set('header_cta_url', '/contacto');
@@ -153,7 +153,7 @@ class ContactSettingsTest extends TestCase
         $response->assertSee('Aviso legal');
         $response->assertSee('Hacemos sitios <strong>rápidos</strong>.', false);
         $response->assertSee('© '.date('Y').' '.Setting::get('site_name'));
-        $response->assertSee('Desarrollado por <a href="https://ruweb.dev" target="_blank" rel="noopener noreferrer">Rüweb</a>', false);
+        $response->assertSee('Desarrollado por <a href="https://suweb.dev" target="_blank" rel="noopener noreferrer">Suweb</a>', false);
         $response->assertSee('data-header-cta', false);
         $response->assertSee('href="/contacto" data-header-cta', false);
         $response->assertSee('target="_blank" rel="noopener noreferrer"', false);

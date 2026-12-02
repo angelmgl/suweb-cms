@@ -1,4 +1,4 @@
-# ruweb-cms
+# suweb-cms
 
 LLM-first CMS built on Laravel 13 / PHP 8.3, Tailwind 4 + Vite, MySQL. It is a **starter**: every site forks
 this repo, so code that only makes sense for one client does not belong here.

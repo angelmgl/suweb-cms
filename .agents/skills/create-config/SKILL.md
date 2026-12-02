@@ -1,6 +1,6 @@
 ---
 name: create-config
-description: Adds or changes configuration in ruweb-cms — a runtime setting in the admin, a config/cms.php value, or both — with seeder, migration, validation, translations and MCP allowlist. Use when the user wants something to be configurable ("que el cliente pueda cambiar X", "make the image width configurable", "add a setting for").
+description: Adds or changes configuration in suweb-cms — a runtime setting in the admin, a config/cms.php value, or both — with seeder, migration, validation, translations and MCP allowlist. Use when the user wants something to be configurable ("que el cliente pueda cambiar X", "make the image width configurable", "add a setting for").
 ---
 
 # Add Configuration

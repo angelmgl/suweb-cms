@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 storage = Path(os.environ['PHASE0_STORAGE'])
-assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
+assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
 manifest = json.loads((storage / 'manifest.json').read_text())
 assert manifest['database'] == os.environ['PHASE0_DATABASE']
 profile = os.environ['PHASE3_PROFILE']

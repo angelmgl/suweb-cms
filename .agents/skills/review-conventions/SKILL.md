@@ -1,6 +1,6 @@
 ---
 name: review-conventions
-description: Reviews changed code against the documented contracts of ruweb-cms — forms, templates and sections, media handling, live editor UI/UX, settings and translations — and reports violations with the rule each one breaks. Use before committing or opening a PR, or when the user asks whether a change respects the docs ("revisá que esto cumpla la documentación", "does this follow the conventions?").
+description: Reviews changed code against the documented contracts of suweb-cms — forms, templates and sections, media handling, live editor UI/UX, settings and translations — and reports violations with the rule each one breaks. Use before committing or opening a PR, or when the user asks whether a change respects the docs ("revisá que esto cumpla la documentación", "does this follow the conventions?").
 ---
 
 # Review Against The Docs

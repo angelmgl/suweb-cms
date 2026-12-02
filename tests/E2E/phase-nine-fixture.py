@@ -1,17 +1,17 @@
 """Create a private disposable copy/schema/server; never boots the live installation.
-Run from the product root. Writes only /tmp plus the guarded ruweb_phase0_* schema.
+Run from the product root. Writes only /tmp plus the guarded suweb_phase0_* schema.
 Cleanup stops the fixture process group, invokes guarded schema removal and destroys secrets.
 """
 import base64,hashlib,json,os,secrets,shutil,signal,socket,subprocess,sys,tempfile
 from pathlib import Path
-STATE=Path('/tmp/ruweb-phase9-state.json')
+STATE=Path('/tmp/suweb-phase9-state.json')
 source=Path.cwd().resolve();action=sys.argv[1] if len(sys.argv)>1 else 'init'
 def private(path,value):path.write_text(value);path.chmod(0o600)
 if action=='init':
  assert not STATE.exists(),'Existing phase-nine fixture requires guarded cleanup first'
  with socket.socket() as probe:assert probe.connect_ex(('127.0.0.1',8018))!=0,'Fixture port 8018 already in use'
  assert (source/'tests/E2E/phase-zero-fixture.php').is_file() and (source/'.env').is_file()
- run=Path(tempfile.mkdtemp(prefix='ruweb-phase9-'));run.chmod(0o700);copy=run/'app';storage=run/'storage';copy.mkdir();storage.mkdir()
+ run=Path(tempfile.mkdtemp(prefix='suweb-phase9-'));run.chmod(0o700);copy=run/'app';storage=run/'storage';copy.mkdir();storage.mkdir()
  for part in ['app/public','framework/cache/data','framework/sessions','framework/views','logs']:(storage/part).mkdir(parents=True,exist_ok=True)
  subprocess.run(['rsync','-a','--exclude=.git','--exclude=.env','--exclude=node_modules','--exclude=vendor','--exclude=storage','--exclude=public/hot','--exclude=bootstrap/cache/*.php','--exclude=docs/plans/*-evidence',str(source)+'/',str(copy)+'/'],check=True)
  (copy/'vendor').symlink_to(source/'vendor');(copy/'node_modules').symlink_to(source/'node_modules')
@@ -22,7 +22,7 @@ if action=='init':
    if key in ['DB_HOST','DB_PORT','DB_USERNAME','DB_PASSWORD']:entries[key]=value
  entries.update(APP_KEY='base64:'+base64.b64encode(secrets.token_bytes(32)).decode(),APP_ENV='local',APP_DEBUG='false',APP_URL='http://127.0.0.1:8018',SESSION_DRIVER='file',CACHE_STORE='file',QUEUE_CONNECTION='database',MAIL_MAILER='log')
  private(copy/'.env','\n'.join(key+'='+value for key,value in entries.items())+'\n')
- database='ruweb_phase0_'+secrets.token_hex(6)
+ database='suweb_phase0_'+secrets.token_hex(6)
  state={'run':str(run),'copy':str(copy),'storage':str(storage),'database':database,'source':str(source),'original_env_sha256':hashlib.sha256((source/'.env').read_bytes()).hexdigest()};private(STATE,json.dumps(state))
  env=os.environ|{'PHASE0_DATABASE':database,'PHASE0_STORAGE':str(storage)}
  subprocess.run(['php','tests/E2E/phase-zero-fixture.php'],cwd=copy,env=env,check=True)
@@ -32,7 +32,7 @@ if action=='init':
  state['pid']=process.pid;private(STATE,json.dumps(state));print('Private fixture ready; paths saved in guarded state file')
 elif action=='cleanup':
  state=json.loads(STATE.read_text());run=Path(state['run']).resolve();copy=Path(state['copy']).resolve();storage=Path(state['storage']).resolve()
- assert run.parent in [Path('/tmp').resolve(),Path('/private/tmp')] and run.name.startswith('ruweb-phase9-') and copy.parent==run and storage.parent==run
+ assert run.parent in [Path('/tmp').resolve(),Path('/private/tmp')] and run.name.startswith('suweb-phase9-') and copy.parent==run and storage.parent==run
  manifest=json.loads((storage/'manifest.json').read_text());assert manifest['database']==state['database']
  if state.get('pid'):
   try:

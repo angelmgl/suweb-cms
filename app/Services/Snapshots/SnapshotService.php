@@ -19,7 +19,7 @@ use ZipArchive;
 
 class SnapshotService
 {
-    public const FORMAT_ID = 'ruweb-cms.appbackup';
+    public const FORMAT_ID = 'suweb-cms.appbackup';
 
     public const FORMAT_VERSION = 2;
 
@@ -657,7 +657,7 @@ class SnapshotService
 
         $manifest = json_decode((string) file_get_contents($path), true);
 
-        if (! is_array($manifest) || ($manifest['format'] ?? null) !== self::FORMAT_ID) {
+        if (! is_array($manifest) || ! in_array($manifest['format'] ?? null, [self::FORMAT_ID, 'ruweb-cms.appbackup'], true)) {
             throw new SnapshotException('Snapshot manifest is invalid.');
         }
 

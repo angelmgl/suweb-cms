@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 storage = Path(os.environ['PHASE0_STORAGE'])
-assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
+assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
 manifest = json.loads((storage / 'manifest.json').read_text())
 base = 'http://127.0.0.1:8018'
 client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))

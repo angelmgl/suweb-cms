@@ -39,7 +39,7 @@ class HomepageSeeder extends Seeder
                     'sections' => [
                         'hero' => [
                             'is_visible' => true,
-                            'heading' => 'Bienvenido a Rüweb',
+                            'heading' => 'Bienvenido a Suweb',
                             'body' => 'Este es un starter CMS rápido, flexible y extensible.',
                             'image_id' => $placeholder?->id,
                         ],

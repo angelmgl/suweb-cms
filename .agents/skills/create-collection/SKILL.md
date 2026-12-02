@@ -1,6 +1,6 @@
 ---
 name: create-collection
-description: Adds a new collection content type to ruweb-cms — migration, model with the editorial contracts, shared operations, admin CRUD, MCP tools, taxonomies, public routes and tests. Use when the user wants a repeatable entity such as products, services, case studies, events or testimonials ("necesito una colección de proyectos", "add a testimonials collection").
+description: Adds a new collection content type to suweb-cms — migration, model with the editorial contracts, shared operations, admin CRUD, MCP tools, taxonomies, public routes and tests. Use when the user wants a repeatable entity such as products, services, case studies, events or testimonials ("necesito una colección de proyectos", "add a testimonials collection").
 ---
 
 # Create A Collection

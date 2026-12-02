@@ -17,7 +17,7 @@ storage = Path(os.environ['PHASE0_STORAGE'])
 manifest = json.loads((storage / 'manifest.json').read_text())
 fixture = json.loads((storage / 'phase-six-fixture.json').read_text())
 profile = os.environ['PHASE6_PROFILE']
-assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
+assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE'])
 assert manifest['database'] == os.environ['PHASE0_DATABASE'] and fixture['profile'] == profile
 base = 'http://127.0.0.1:8018'
 api = urllib.request.build_opener()

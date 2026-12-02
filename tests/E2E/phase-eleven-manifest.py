@@ -10,7 +10,7 @@ def files(parts):
   for file in ([p]if p.is_file()else p.rglob('*')):
    if file.is_file() and '/__pycache__/'not in str(file) and '/bootstrap/cache/'not in str(file):result[str(file.relative_to(root))]=digest(file)
  return dict(sorted(result.items()))
-product=files(['app','config','routes','resources','database','lang','bootstrap/app.php','bootstrap/providers.php','composer.json','composer.lock','package.json','package-lock.json','VERSION']);harness=files(['tests/E2E','tests/Feature','tests/JavaScript']);assets=files(['public/build']);state_path=Path('/tmp/ruweb-phase11-state.json');fixtures={}
+product=files(['app','config','routes','resources','database','lang','bootstrap/app.php','bootstrap/providers.php','composer.json','composer.lock','package.json','package-lock.json','VERSION']);harness=files(['tests/E2E','tests/Feature','tests/JavaScript']);assets=files(['public/build']);state_path=Path('/tmp/suweb-phase11-state.json');fixtures={}
 if state_path.exists():
  state=json.loads(state_path.read_text())
 else:

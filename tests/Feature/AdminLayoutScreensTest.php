@@ -158,14 +158,14 @@ class AdminLayoutScreensTest extends TestCase
                 'footer_tagline' => '<p>Hacemos sitios <em>rápidos</em>.<script>alert(1)</script></p>',
                 'footer_copyright' => '© {year} {site}',
                 'footer_credit_enabled' => '1',
-                'footer_credit' => '<p>Desarrollado por <a href="https://ruweb.dev" target="_blank" onclick="x()">Rüweb</a></p>',
+                'footer_credit' => '<p>Desarrollado por <a href="https://suweb.dev" target="_blank" onclick="x()">Suweb</a></p>',
             ],
         ])->assertRedirect(route('admin.footer.index'));
 
         $this->assertSame('<p>Hacemos sitios <em>rápidos</em>.</p>', Setting::get('footer_tagline'));
         $this->assertSame('© {year} {site}', Setting::get('footer_copyright'));
         $this->assertTrue(Setting::get('footer_credit_enabled'));
-        $this->assertSame('<p>Desarrollado por <a href="https://ruweb.dev" target="_blank" rel="noopener noreferrer">Rüweb</a></p>', Setting::get('footer_credit'));
+        $this->assertSame('<p>Desarrollado por <a href="https://suweb.dev" target="_blank" rel="noopener noreferrer">Suweb</a></p>', Setting::get('footer_credit'));
     }
 
     public function test_footer_blank_rich_text_is_stored_as_null(): void

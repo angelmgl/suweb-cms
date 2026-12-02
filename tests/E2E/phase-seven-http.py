@@ -5,7 +5,7 @@ import copy, hashlib, json, os, re, sys, urllib.request, urllib.error, urllib.pa
 from pathlib import Path
 storage=Path(os.environ['PHASE0_STORAGE']); profile=os.environ['PHASE7_PROFILE']; base='http://127.0.0.1:8018'
 manifest=json.loads((storage/'manifest.json').read_text())
-assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE']) and manifest['database']==os.environ['PHASE0_DATABASE']
+assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', os.environ['PHASE0_DATABASE']) and manifest['database']==os.environ['PHASE0_DATABASE']
 assert profile in ('full','essential') and not Path('public/hot').exists()
 fixture_path=storage/'phase-seven-fixture.json'; results_path=storage/'phase-seven-results.json'
 def fingerprint():

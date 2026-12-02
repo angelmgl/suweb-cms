@@ -1,6 +1,6 @@
 ---
 name: create-form
-description: Adds a public form with stored submissions to ruweb-cms — migration, request, controller, routes with the full anti-spam layer, editor section, submissions tab, notifications and tests. Use when the user asks for a contact, quote, signup, newsletter, application or any other public form ("formulario de cotización", "add a newsletter signup").
+description: Adds a public form with stored submissions to suweb-cms — migration, request, controller, routes with the full anti-spam layer, editor section, submissions tab, notifications and tests. Use when the user asks for a contact, quote, signup, newsletter, application or any other public form ("formulario de cotización", "add a newsletter signup").
 ---
 
 # Create A Public Form

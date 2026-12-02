@@ -18,12 +18,12 @@ profiles=os.environ.get('PHASE11_PROFILES','full,essential').split(',');assert s
 for phase in phases:
  for profile in profiles:
   if phase == 4 and profile != 'essential': continue
-  root=Path(tempfile.mkdtemp(prefix='ruweb-phase11-accum-'));root.chmod(0o700);copy=root/'app';storage=root/'storage';copy.mkdir();storage.mkdir()
+  root=Path(tempfile.mkdtemp(prefix='suweb-phase11-accum-'));root.chmod(0o700);copy=root/'app';storage=root/'storage';copy.mkdir();storage.mkdir()
   for part in ['app/public','framework/cache/data','framework/sessions','framework/views','logs']:(storage/part).mkdir(parents=True,exist_ok=True)
   subprocess.run(['rsync','-a','--exclude=.git','--exclude=.env*','--exclude=vendor','--exclude=node_modules','--exclude=storage','--exclude=public/storage','--exclude=public/hot','--exclude=bootstrap/cache/*.php','--exclude=docs/plans/*-evidence',str(source)+'/',str(copy)+'/'],check=True)
   shutil.copytree(Path(os.environ['PHP83_VENDOR']),copy/'vendor');(copy/'node_modules').symlink_to(source/'node_modules')
   p=copy/'config/cms.php';p.write_text(re.sub(r"'admin_profile' => '(full|essential)'","'admin_profile' => '"+profile+"'",p.read_text(),count=1))
-  database='ruweb_phase0_'+secrets.token_hex(6);env=envbase|{'PHASE0_DATABASE':database,'PHASE0_STORAGE':str(storage),'PHP_CLI_SERVER_WORKERS':'4',f'PHASE{phase}_PROFILE':profile}
+  database='suweb_phase0_'+secrets.token_hex(6);env=envbase|{'PHASE0_DATABASE':database,'PHASE0_STORAGE':str(storage),'PHP_CLI_SERVER_WORKERS':'4',f'PHASE{phase}_PROFILE':profile}
   entries=creds|{'APP_KEY':'base64:'+base64.b64encode(secrets.token_bytes(32)).decode(),'APP_ENV':'local','APP_DEBUG':'false','DB_CONNECTION':'mysql','DB_DATABASE':database,'APP_URL':'http://127.0.0.1:8018','SESSION_DRIVER':'file','CACHE_STORE':'file','QUEUE_CONNECTION':'database','MAIL_MAILER':'log'}
   shutil.copy2(source/'.env.example',copy/'.env.example')
   if phase==2:
@@ -43,7 +43,7 @@ for phase in phases:
    text=r.stdout+r.stderr
    for value in creds.values():
     if value and len(value)>3:text=text.replace(value,'[redacted]')
-   text=re.sub(r'ruweb_mcp_[A-Za-z0-9_-]+','[redacted]',text);text=re.sub(r'https?://[^\s"<>]+/preview/[^\s"<>]+','[redacted preview]',text)
+   text=re.sub(r'(?:suweb|ruweb)_mcp_[A-Za-z0-9_-]+','[redacted]',text);text=re.sub(r'https?://[^\s"<>]+/preview/[^\s"<>]+','[redacted preview]',text)
    report['stages'].append({'command':cmd,'exit_code':r.returncode,'environment_overrides':{k:v for k,v in (extra or {}).items()if re.fullmatch(r'PHASE[0-9]+_(STAGE|PROFILE)',k)},'output':text[-6000:]})
    (out/f'phase-{phase}-{profile}-execution.json').write_text(json.dumps(report,indent=2)+'\n')
    if r.returncode:raise RuntimeError(str(cmd)+' failed: '+text[-1200:])
@@ -82,7 +82,7 @@ for phase in phases:
     for stage in ['global','exact','pending','deactivated','reactivated']:http('phase-eight',stage);browser('phase-eight')
     php('phase-eight-control','disable');browser('phase-eight','killed');php('phase-eight-control','enable');browser('phase-eight','recovered');http('phase-eight','harmful');browser('phase-eight');php('phase-eight-control','disable');browser('phase-eight','harmful-killed');run(['node','tests/E2E/phase-eight-security.cjs'])
    if phase==9:
-    state=Path('/tmp/ruweb-phase9-state.json');assert not state.exists(),'Existing phase9 state'
+    state=Path('/tmp/suweb-phase9-state.json');assert not state.exists(),'Existing phase9 state'
     state.write_text(json.dumps({'copy':str(copy),'storage':str(storage),'database':database}));state.chmod(0o600)
     if profile=='full':
      plan={'profile':profile,'cases':[{'name':'accumulated-draft','key':'full','required_tools':['cms_capabilities','cms_schema','pages_create_draft','pages_get','pages_update_draft'],'instructions':'Discover capabilities and default schema. Create one Spanish default DRAFT titled Phase Nine Codex initial, slug phase-nine-codex. Set sections.content.heading to Phase Nine Codex initial, body <p>Phase Nine initial body</p>, is_visible true. Read it and update with expected_revision to title and heading Phase Nine Codex updated, body <p>Phase Nine updated body</p>. Read updated page. Return JSON id,title,updated_heading,admin_profile. No publish.','expected_final':{'id':109,'title':'Phase Nine Codex updated','updated_heading':'Phase Nine Codex updated','admin_profile':profile}}]}
@@ -98,9 +98,9 @@ for phase in phases:
     report['application_errors']=[v.split(' {')[0] for v in errors[-3:]]
    print('FAIL',phase,profile,str(exc),report.get('application_errors',[]),flush=True)
   finally:
-   if phase==9 and Path('/tmp/ruweb-phase9-state.json').exists():
-    state=json.loads(Path('/tmp/ruweb-phase9-state.json').read_text());
-    if state.get('database')==database:Path('/tmp/ruweb-phase9-state.json').unlink()
+   if phase==9 and Path('/tmp/suweb-phase9-state.json').exists():
+    state=json.loads(Path('/tmp/suweb-phase9-state.json').read_text());
+    if state.get('database')==database:Path('/tmp/suweb-phase9-state.json').unlink()
    if server:
     try:os.killpg(server.pid,signal.SIGTERM);server.wait(timeout=10)
     except ProcessLookupError:pass

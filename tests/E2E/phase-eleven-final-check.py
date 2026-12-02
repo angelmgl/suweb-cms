@@ -49,7 +49,7 @@ assert runtime['composer_lock_sha256']==digest(root/'composer.lock')
 assert 'En curso:'not in(root/'docs/plans/phase-11-results.md').read_text()
 # Decode every nested JSON tool-content string: raw regex alone misses PHP slash escaping.
 private_url=re.compile(r'/(?:draft-preview|preview)/[A-Za-z0-9_-]{20,}')
-bearer=re.compile(r'ruweb_mcp_[A-Za-z0-9_-]+')
+bearer=re.compile(r'(?:suweb|ruweb)_mcp_[A-Za-z0-9_-]+')
 def scan(value,path):
  if isinstance(value,dict):
   for item in value.values():scan(item,path)

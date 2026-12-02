@@ -1,7 +1,7 @@
 """Cookie-free MCP pilot in essential, then same supported workflow in full."""
 import copy,json,os,sys,urllib.request,urllib.error,urllib.parse
 from pathlib import Path
-state=json.loads(Path('/tmp/ruweb-phase10-state.json').read_text());app=state['apps']['existing'];base='http://127.0.0.1:8018';storage=Path(app['storage']);keys=json.loads((storage/'keys.json').read_text());profile=os.environ['PHASE10_PROFILE'];assert profile in ('essential','full')
+state=json.loads(Path('/tmp/suweb-phase10-state.json').read_text());app=state['apps']['existing'];base='http://127.0.0.1:8018';storage=Path(app['storage']);keys=json.loads((storage/'keys.json').read_text());profile=os.environ['PHASE10_PROFILE'];assert profile in ('essential','full')
 def request(path,data=None,key='full',method=None):
  url=urllib.parse.urljoin(base,path);assert urllib.parse.urlparse(url).netloc=='127.0.0.1:8018';headers={'Authorization':'Bearer '+keys[key],'Accept':'application/json'}if key else {}
  if data is not None:headers['Content-Type']='application/json';data=json.dumps(data).encode()

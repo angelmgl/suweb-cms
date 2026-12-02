@@ -2,7 +2,7 @@
 import copy,hashlib,json,os,re,urllib.request
 from pathlib import Path
 storage=Path(os.environ['PHASE0_STORAGE']);profile=os.environ['PHASE9_PROFILE'];m=json.loads((storage/'manifest.json').read_text())
-assert m['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}',m['database'])
+assert m['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'suweb_phase0_[a-f0-9]{12}',m['database'])
 assert profile in ['full','essential']
 def read(path,body=None):
  headers={'Authorization':'Bearer '+m['keys']['full'],'Content-Type':'application/json'}

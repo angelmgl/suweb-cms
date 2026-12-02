@@ -44,7 +44,7 @@ def sanitize(value, secrets):
         for secret in secrets:
             if secret:
                 value = value.replace(secret, '[redacted]')
-        value = re.sub(r'ruweb_mcp_[A-Za-z0-9_-]+', '[redacted]', value)
+        value = re.sub(r'(?:suweb|ruweb)_mcp_[A-Za-z0-9_-]+', '[redacted]', value)
         value = re.sub(r'(?:https?://[^/\s"<>]+)?/(?:draft-preview|preview)/[A-Za-z0-9_-]+', '[redacted preview]', value)
         return value
     return value
@@ -196,7 +196,7 @@ def run_case(client, case, root, endpoint, manifest, profile):
                              'authentication': 'named-api-key', 'isolated_config': True,
                              'exit_code': proc.returncode, 'validated': False, 'calls': calls, 'final': final}, secrets)
         serialized = json.dumps(evidence, indent=2)
-        assert key not in serialized and 'ruweb_mcp_' not in serialized
+        assert key not in serialized and 'suweb_mcp_' not in serialized
         private_write(root / ('phase-nine-' + client + '-' + case['name'] + '-results.json'), serialized)
         assert set(tools).issubset({call['tool'] for call in calls}), 'Required MCP calls missing'
         assert all(call['tool'] in tools for call in calls), 'Unexpected MCP call'
@@ -220,7 +220,7 @@ def main():
     storage = Path(os.environ['PHASE0_STORAGE']).resolve()
     database = os.environ['PHASE0_DATABASE']
     manifest = json.loads((storage / 'manifest.json').read_text())
-    assert re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}', database) and manifest['database'] == database
+    assert re.fullmatch(r'suweb_phase0_[a-f0-9]{12}', database) and manifest['database'] == database
     profile = os.environ['PHASE9_PROFILE']
     assert profile in ('full', 'essential')
     base = os.environ.get('PHASE9_BASE', 'http://127.0.0.1:8018')

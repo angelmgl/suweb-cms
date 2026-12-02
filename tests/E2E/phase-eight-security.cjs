@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=require(process.env.PLAYWRIGHT_PACKAGE);
 const base='http://127.0.0.1:8018',storage=process.env.PHASE0_STORAGE;
 const manifest=JSON.parse(fs.readFileSync(path.join(storage,'manifest.json')));
-assert.equal(manifest.database,process.env.PHASE0_DATABASE);assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
+assert.equal(manifest.database,process.env.PHASE0_DATABASE);assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
 (async()=>{
  const browser=await chromium.launch({headless:true});const context=await browser.newContext();
  await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());

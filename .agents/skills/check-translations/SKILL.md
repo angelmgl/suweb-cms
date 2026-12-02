@@ -1,6 +1,6 @@
 ---
 name: check-translations
-description: Fixes missing, raw or untranslated labels in the ruweb-cms admin and keeps lang/es and lang/en key-for-key. Use when a screen shows a raw key instead of text ("dice admin.save en vez de Guardar", "this button shows admin.something"), when a label is missing or still in the other language, after adding admin labels or touching lang files, or when translations of settings or form tabs are missing.
+description: Fixes missing, raw or untranslated labels in the suweb-cms admin and keeps lang/es and lang/en key-for-key. Use when a screen shows a raw key instead of text ("dice admin.save en vez de Guardar", "this button shows admin.something"), when a label is missing or still in the other language, after adding admin labels or touching lang files, or when translations of settings or form tabs are missing.
 ---
 
 # Check Translations

@@ -5,7 +5,7 @@ const storage=process.env.PHASE0_STORAGE,base=process.env.PHASE8_BASE||'http://1
 const fixture=JSON.parse(fs.readFileSync(path.join(storage,'phase-eight-fixture.json')));
 const manifest=JSON.parse(fs.readFileSync(path.join(storage,'manifest.json')));
 const stage=process.env.PHASE8_STAGE||fixture.stage;
-assert.equal(manifest.database,process.env.PHASE0_DATABASE);assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database));assert(!fs.existsSync('public/hot'));assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
+assert.equal(manifest.database,process.env.PHASE0_DATABASE);assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database));assert(!fs.existsSync('public/hot'));assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
 (async()=>{
  const browser=await chromium.launch({headless:true});const context=await browser.newContext();const page=await context.newPage();const errors=[],external=[];
  await context.route('**/*',r=>{if(new URL(r.request().url()).origin===base)return r.continue();external.push(new URL(r.request().url()).origin);return r.abort()});

@@ -8,7 +8,7 @@ const base = 'http://127.0.0.1:8018';
 const manifestPath = path.join(storage, 'manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath));
 assert.equal(manifest.database, process.env.PHASE0_DATABASE);
-assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
+assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
 assert(!fs.existsSync('public/hot'));
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -54,14 +54,14 @@ assert(!fs.existsSync('public/hot'));
       await page.locator('#key-scope').selectOption('draft-only');
       await Promise.all([page.waitForNavigation(), page.locator('form[action$="/api-key"] button[type=submit]').click()]);
       const key = (await page.locator('[role=status] code').textContent()).trim();
-      assert(key.startsWith('ruweb_mcp_'));
+      assert(key.startsWith('suweb_mcp_'));
       manifest.operator_key = key;
       fs.writeFileSync(manifestPath, JSON.stringify(manifest), { mode: 0o600 });
       checks.push('Editor logs in and issues own draft-only credential through UI');
       // Do not capture credential screens or record traces containing bearer/preview tokens.
     } else if (stage === 'essential-bar') {
       const response = await page.goto(base + '/'); assert.equal(response.status(), 200);
-      const bar = page.locator('#ruweb-admin-bar'); assert(await bar.count());
+      const bar = page.locator('#suweb-admin-bar'); assert(await bar.count());
       assert.equal(await bar.locator('a[href*="/admin/menus"], a[href*="/admin/header"], a[href*="/admin/footer"], a[href$="/edit"]').count(), 0);
       await capture('phase-four-essential-public-bar');
       checks.push('Authenticated public bar excludes unavailable editorial links in essential');

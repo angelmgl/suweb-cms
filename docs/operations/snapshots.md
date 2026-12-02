@@ -41,7 +41,7 @@ uploads/<relative path under storage/app/public>
 
 ```json
 {
-  "format": "ruweb-cms.appbackup",
+  "format": "suweb-cms.appbackup",
   "version": 2,
   "created_at": "2026-09-13T17:18:39+00:00",
   "app": { "version": "0.35.0", "laravel_version": "...", "env": "production", "url": "https://example.com", "commit": "abc123" },

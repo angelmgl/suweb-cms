@@ -1,6 +1,6 @@
 ---
 name: create-section
-description: Adds a new section to an existing page template in ruweb-cms — config sections and schema, template markup, editor partial, translations and placeholders. Use when the user wants an extra block on a page that already exists ("add an FAQ to the home", "sumale una sección de testimonios a la landing").
+description: Adds a new section to an existing page template in suweb-cms — config sections and schema, template markup, editor partial, translations and placeholders. Use when the user wants an extra block on a page that already exists ("add an FAQ to the home", "sumale una sección de testimonios a la landing").
 ---
 
 # Add A Section To An Existing Template

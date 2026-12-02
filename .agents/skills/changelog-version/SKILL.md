@@ -1,6 +1,6 @@
 ---
 name: changelog-version
-description: Maintains CHANGELOG.md and VERSION per commit in ruweb-cms using SemVer, including moving Unreleased bullets into a versioned entry and filling the SHA of the previous one. Use when preparing a commit, writing changelog entries, or bumping the version ("actualizá el changelog", "bump the version").
+description: Maintains CHANGELOG.md and VERSION per commit in suweb-cms using SemVer, including moving Unreleased bullets into a versioned entry and filling the SHA of the previous one. Use when preparing a commit, writing changelog entries, or bumping the version ("actualizá el changelog", "bump the version").
 ---
 
 # Changelog And Version

@@ -1,6 +1,6 @@
 ---
 name: create-layout-field
-description: Changes what the public header or footer shows in ruweb-cms, or the business contact data behind them — a new field, a second logo, another button, a social network, a shortcut card or a whole new layout region. Use when the user asks to change the header, footer, logo, CTA button, copyright, opening hours or contact details ("agregar el horario al footer", "add a white logo for the hero").
+description: Changes what the public header or footer shows in suweb-cms, or the business contact data behind them — a new field, a second logo, another button, a social network, a shortcut card or a whole new layout region. Use when the user asks to change the header, footer, logo, CTA button, copyright, opening hours or contact details ("agregar el horario al footer", "add a white logo for the hero").
 ---
 
 # Change The Header, The Footer Or The Business Data

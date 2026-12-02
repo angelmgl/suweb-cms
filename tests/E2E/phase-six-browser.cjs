@@ -9,7 +9,7 @@ const stage = process.env.PHASE6_STAGE || 'submit';
 const base = 'http://127.0.0.1:8018';
 const manifest = JSON.parse(fs.readFileSync(path.join(storage, 'manifest.json')));
 assert.equal(manifest.database, process.env.PHASE0_DATABASE);
-assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
+assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
 assert(['full', 'essential'].includes(profile));
 assert(['submit', 'tracked', 'failed', 'sent'].includes(stage));
 assert(!fs.existsSync('public/hot'));

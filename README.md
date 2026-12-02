@@ -1,4 +1,4 @@
-# ruweb-cms
+# suweb-cms
 Fast, flexible and intuitive LLM-first CMS.
 
 ## Deploy / desarrollo local
@@ -54,7 +54,7 @@ URLs:
 Durante `php artisan cms:install` podés elegirlas. Los defaults del repo (si no cambiás nada) también están en `.env.example`:
 ```env
 CMS_ADMIN_USERNAME=admin
-CMS_ADMIN_EMAIL=admin@ruweb.local
+CMS_ADMIN_EMAIL=admin@suweb.local
 CMS_ADMIN_PASSWORD=password
 ```
 

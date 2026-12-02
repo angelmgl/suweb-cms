@@ -1,7 +1,7 @@
 """Actual HTTP diagnostics and independent account/scope permissions in both clean fixtures."""
 import json,subprocess,urllib.request,urllib.error
 from pathlib import Path
-s=json.loads(Path('/tmp/ruweb-phase11-state.json').read_text())
+s=json.loads(Path('/tmp/suweb-phase11-state.json').read_text())
 for profile,a in s['apps'].items():
  manifest=json.loads((Path(a['storage'])/'manifest.json').read_text());checks=[]
  def rpc(name,args,key='full'):

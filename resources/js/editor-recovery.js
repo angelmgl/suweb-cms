@@ -51,7 +51,7 @@ export function applyRecoveryFields(form, entries) {
 /** Recovery never changes publication status or submits the normal save endpoint. */
 export function initEditorRecovery(form, config, csrfToken) {
     if (!config) return;
-    const storageKey = `ruweb:draft:${config.user}:${config.url}`;
+    const storageKey = `suweb:draft:${config.user}:${config.url}`;
     let base = config.fingerprint;
     let timer;
     let last = '';

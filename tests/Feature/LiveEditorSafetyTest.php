@@ -152,8 +152,8 @@ class LiveEditorSafetyTest extends TestCase
         $owner = User::factory()->create(['role' => 'admin']);
         $content = $this->content($type);
         $this->actingAs($owner)->post(route("admin.$type.preview", $content))
-            ->assertOk()->assertDontSee('ruweb-admin-bar')->assertDontSee('pt-9');
-        $this->get($content->url())->assertOk()->assertSee('ruweb-admin-bar')->assertSee('pt-9');
+            ->assertOk()->assertDontSee('suweb-admin-bar')->assertDontSee('pt-9');
+        $this->get($content->url())->assertOk()->assertSee('suweb-admin-bar')->assertSee('pt-9');
     }
 
     public function test_locks_are_independent_between_records_types_and_locales_and_survive_cache_flush(): void

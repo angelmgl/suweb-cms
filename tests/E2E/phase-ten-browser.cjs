@@ -1,8 +1,8 @@
 // Real browser for old/update/profile/import/rollback; only disposable localhost surfaces.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_PACKAGE||'/Users/alemanydev/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const state=JSON.parse(fs.readFileSync('/tmp/ruweb-phase10-state.json')),name=process.env.PHASE10_APP||'existing',stage=process.env.PHASE10_STAGE||'baseline',app=state.apps[name];
-assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(app.database));assert(app.copy.startsWith(state.run+'/'));const base='http://127.0.0.1:'+app.port;
+const state=JSON.parse(fs.readFileSync('/tmp/suweb-phase10-state.json')),name=process.env.PHASE10_APP||'existing',stage=process.env.PHASE10_STAGE||'baseline',app=state.apps[name];
+assert(/^suweb_phase0_[a-f0-9]{12}$/.test(app.database));assert(app.copy.startsWith(state.run+'/'));const base='http://127.0.0.1:'+app.port;
 const out=path.join(state.source,'docs/plans/phase-10-evidence'),checks=[],screens=[],errors=[],blocked=[];
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const context=await browser.newContext(),page=await context.newPage();await context.route('**/*',r=>{if(new URL(r.request().url()).origin===base)return r.continue();blocked.push(new URL(r.request().url()).origin);return r.abort()});page.on('pageerror',e=>errors.push(e.message));

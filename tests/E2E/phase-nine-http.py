@@ -3,7 +3,7 @@ import http.cookiejar, http.client, http.server, json, os, re, socket, threading
 from pathlib import Path
 storage=Path(os.environ['PHASE0_STORAGE']); profile=os.environ['PHASE9_PROFILE']
 manifest=json.loads((storage/'manifest.json').read_text())
-assert manifest['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}',manifest['database'])
+assert manifest['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'suweb_phase0_[a-f0-9]{12}',manifest['database'])
 assert profile in ['full','essential']
 base='http://127.0.0.1:8018'; checks=[]
 api=urllib.request.build_opener(); browser=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))

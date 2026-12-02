@@ -107,7 +107,7 @@ class McpServerController extends Controller
             'protocolVersion' => self::PROTOCOL_VERSION,
             'capabilities' => ['tools' => new \stdClass],
             'serverInfo' => [
-                'name' => config('app.name', 'ruweb-cms'),
+                'name' => config('app.name', 'suweb-cms'),
                 'version' => config('cms.version', '0.0.0'),
             ],
         ];

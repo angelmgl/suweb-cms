@@ -5,7 +5,7 @@ import urllib.error, urllib.parse, urllib.request
 
 root = pathlib.Path(__file__).resolve().parents[2]
 for profile in ['full', 'essential']:
-    with tempfile.TemporaryDirectory(prefix='ruweb-key-only-') as temp:
+    with tempfile.TemporaryDirectory(prefix='suweb-key-only-') as temp:
         storage = pathlib.Path(temp)
         for directory in ['framework/sessions', 'framework/views', 'framework/cache/data', 'logs', 'app/public', 'app/private']:
             (storage / directory).mkdir(parents=True)
@@ -64,7 +64,7 @@ for profile in ['full', 'essential']:
                 assert 'mcp-client-id' not in panel and 'mcp-secret' not in panel
                 status, panel, _ = request('/admin/claude-mcp/api-key', {'_token': csrf(panel), 'name': 'HTTP key', 'scope': 'read-only'}, form=True)
                 assert status == 200
-                key = re.search(r'<code[^>]*>(ruweb_mcp_[^<]+)</code>', panel).group(1).strip()
+                key = re.search(r'<code[^>]*>(suweb_mcp_[^<]+)</code>', panel).group(1).strip()
                 assert request('/mcp/capabilities', key=key)[0] == 200
                 assert key not in request('/admin/claude-mcp', form=True)[1]
                 revoke = re.search(r'action="([^"]+/api-keys/\d+)"', panel.split('HTTP key')[1].split('</li>')[0]).group(1)

@@ -3,7 +3,7 @@ import hashlib,json,os,re,shutil
 from pathlib import Path
 storage=Path(os.environ['PHASE0_STORAGE']);profile=os.environ['PHASE9_PROFILE'];source=Path(os.environ['PHASE9_SOURCE']).resolve();fixture=Path.cwd().resolve()
 manifest=json.loads((storage/'manifest.json').read_text())
-assert manifest['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'ruweb_phase0_[a-f0-9]{12}',manifest['database'])
+assert manifest['database']==os.environ['PHASE0_DATABASE'] and re.fullmatch(r'suweb_phase0_[a-f0-9]{12}',manifest['database'])
 assert profile in ['full','essential'] and fixture!=source and not (fixture/'public/hot').exists()
 secrets=list(manifest['keys'].values());out=source/'docs/plans/phase-9-evidence'/profile;out.mkdir(parents=True,exist_ok=True)
 files=[]
@@ -13,7 +13,7 @@ for path in sorted(storage.glob('phase-nine-*-results.json')):
  if data.get('validated') is False:continue
  raw=path.read_text()
  assert all(secret not in raw for secret in secrets if secret),path.name
- assert 'ruweb_mcp_' not in raw and '/preview/' not in raw,path.name
+ assert 'suweb_mcp_' not in raw and '/preview/' not in raw,path.name
  shutil.copy(path,out/path.name);files.append(path.name)
 for path in sorted(storage.glob('phase-nine-'+profile+'-*.png')):
  shutil.copy(path,out/path.name);files.append(path.name)

@@ -5,7 +5,7 @@ use Illuminate\Contracts\Console\Kernel;
 
 $root = dirname(__DIR__, 2);
 $storage = getenv('KEY_ONLY_STORAGE');
-if (! $storage || ! str_starts_with($storage, sys_get_temp_dir().'/ruweb-key-only-') || ! is_dir($storage)) {
+if (! $storage || ! str_starts_with($storage, sys_get_temp_dir().'/suweb-key-only-') || ! is_dir($storage)) {
     throw new RuntimeException('Isolated key-only fixture required.');
 }
 require $root.'/vendor/autoload.php';

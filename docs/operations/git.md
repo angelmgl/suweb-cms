@@ -5,7 +5,7 @@
 ## A New Project From The Starter
 
 ```bash
-git clone git@github.com:your-organization/ruweb-cms.git new-project
+git clone git@github.com:angelmgl/suweb-cms.git new-project
 cd new-project
 git remote remove origin
 git remote add origin git@github.com:your-organization/new-project.git

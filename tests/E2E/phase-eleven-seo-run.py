@@ -1,7 +1,7 @@
 """Comparable 0.47/candidate public SEO laboratory; private isolated MySQL only."""
 import base64,hashlib,io,json,os,re,secrets,shutil,signal,socket,subprocess,sys,tarfile,tempfile,time,urllib.request
 from pathlib import Path
-SOURCE=Path.cwd().resolve();STATE=Path('/tmp/ruweb-phase11-seo-state.json');OUT=SOURCE/'docs/plans/phase-11-evidence/seo-performance'
+SOURCE=Path.cwd().resolve();STATE=Path('/tmp/suweb-phase11-seo-state.json');OUT=SOURCE/'docs/plans/phase-11-evidence/seo-performance'
 def private(p,v):p.write_text(v);p.chmod(0o600)
 def run(cmd,app):
  p=subprocess.run(cmd,cwd=app['copy'],env=os.environ|app['env'],capture_output=True,text=True)
@@ -23,7 +23,7 @@ def start(app):
 def copy_harness(app):
  for name in ['phase-ten-bootstrap.php','phase-ten-control.php','phase-ten-router.php']:
   p=Path(app['copy'])/'tests/E2E'/name;p.parent.mkdir(parents=True,exist_ok=True);s=(SOURCE/'tests/E2E'/name).read_text()
-  if name=='phase-ten-bootstrap.php':s=s.replace("['8018', '8019']","['8030', '8031', '8032', '8033']").replace('/ruweb-phase10-','/ruweb-phase11-seo-')
+  if name=='phase-ten-bootstrap.php':s=s.replace("['8018', '8019']","['8030', '8031', '8032', '8033']").replace('/suweb-phase10-','/suweb-phase11-seo-')
   p.write_text(s)
 def fingerprint(app):
  files={}
@@ -39,14 +39,14 @@ if len(sys.argv)>1 and sys.argv[1]=='cleanup':
 assert not STATE.exists(),'Cleanup previous fixture first'
 assert not subprocess.check_output(['git','diff','f337e7d','--','composer.lock','package-lock.json'],text=True),'Dependency locks changed: install each lock independently'
 (OUT/'cleanup.json').unlink(missing_ok=True) if OUT.exists() else None
-OUT.mkdir(parents=True,exist_ok=True);root=Path(tempfile.mkdtemp(prefix='ruweb-phase11-seo-'));root.chmod(0o700)
+OUT.mkdir(parents=True,exist_ok=True);root=Path(tempfile.mkdtemp(prefix='suweb-phase11-seo-'));root.chmod(0o700)
 state={'source':str(SOURCE),'run':str(root),'apps':{},'env_sha256':hashlib.sha256((SOURCE/'.env').read_bytes()).hexdigest(),'candidate_ref':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'baseline_ref':subprocess.check_output(['git','rev-parse','f337e7d'],text=True).strip()};private(STATE,json.dumps(state))
 creds={}
 for line in (SOURCE/'.env').read_text().splitlines():
  if '=' in line and not line.startswith('#'):
   k,v=line.split('=',1)
   if k in ['DB_HOST','DB_PORT','DB_USERNAME','DB_PASSWORD']:creds[k]=v
-app={'copy':str(root/'site'),'storage':str(root/'storage'),'port':8030,'database':'ruweb_phase0_'+secrets.token_hex(6)};app['env']={'PHASE0_DATABASE':app['database'],'PHASE0_STORAGE':app['storage'],'PHASE10_PORT':str(app['port'])};state['apps']['site']=app;private(STATE,json.dumps(state))
+app={'copy':str(root/'site'),'storage':str(root/'storage'),'port':8030,'database':'suweb_phase0_'+secrets.token_hex(6)};app['env']={'PHASE0_DATABASE':app['database'],'PHASE0_STORAGE':app['storage'],'PHASE10_PORT':str(app['port'])};state['apps']['site']=app;private(STATE,json.dumps(state))
 Path(app['copy']).mkdir();Path(app['storage']).mkdir()
 for part in ['app/public','framework/cache/data','framework/sessions','framework/views','logs']:(Path(app['storage'])/part).mkdir(parents=True,exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['git','archive',state['baseline_ref']]))).extractall(app['copy'])

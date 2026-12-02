@@ -14,8 +14,8 @@ that port is occupied by another service. Test files are never registered in pro
 From the repository root, prepare a new temporary environment:
 
 ```bash
-export PHASE0_STORAGE=$(mktemp -d /tmp/ruweb-phase0.XXXXXX)
-export PHASE0_DATABASE=ruweb_phase0_$(php -r 'echo bin2hex(random_bytes(6));')
+export PHASE0_STORAGE=$(mktemp -d /tmp/suweb-phase0.XXXXXX)
+export PHASE0_DATABASE=suweb_phase0_$(php -r 'echo bin2hex(random_bytes(6));')
 mkdir -p "$PHASE0_STORAGE"/framework/{cache/data,sessions,views} "$PHASE0_STORAGE"/logs "$PHASE0_STORAGE"/app/{public,private}
 php tests/E2E/phase-zero-fixture.php
 php -S 127.0.0.1:8018 -t public tests/E2E/phase-zero-router.php
@@ -151,7 +151,7 @@ configuration caches. Continue running cumulative E2E-00/01 and the documented E
 ## Phase four: person-to-agent handoff (E2E-04)
 
 Use a disposable copy with its own vendor, storage, bootstrap caches, a never-used
-`ruweb_phase0_` MySQL schema and the production Vite build. Exclude `.git`, `node_modules`,
+`suweb_phase0_` MySQL schema and the production Vite build. Exclude `.git`, `node_modules`,
 `storage`, `public/storage`, `public/hot` and bootstrap caches. Keep any `.env` carrying the
 local database account private. Select `essential` in the copy's versioned config. Set the
 same `PHASE0_STORAGE` and `PHASE0_DATABASE` isolation variables used by earlier phases.

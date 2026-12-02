@@ -1,6 +1,6 @@
 ---
 name: create-template
-description: Registers a new page template in the ruweb-cms starter — config entry with sections and schema, the Blade view, editor partials and placeholder media. Use when a page needs a layout the existing templates do not provide ("a landing template", "un template nuevo para la home").
+description: Registers a new page template in the suweb-cms starter — config entry with sections and schema, the Blade view, editor partials and placeholder media. Use when a page needs a layout the existing templates do not provide ("a landing template", "un template nuevo para la home").
 ---
 
 # Create A Template

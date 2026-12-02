@@ -45,7 +45,7 @@ class User extends Authenticatable implements MustVerifyEmail
     public function generateMcpApiKey(): string
     {
         if ($this->mcp_api_key_hash) $this->mcpApiKeys()->where('key_hash', $this->mcp_api_key_hash)->update(['revoked_at' => now()]);
-        $plainApiKey = 'ruweb_mcp_'.Str::random(48);
+        $plainApiKey = 'suweb_mcp_'.Str::random(48);
 
         $this->forceFill([
             'mcp_api_key_hash' => hash('sha256', $plainApiKey),

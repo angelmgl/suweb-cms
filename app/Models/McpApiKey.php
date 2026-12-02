@@ -21,7 +21,7 @@ class McpApiKey extends Model
 
     public static function issue(User $user, string $name, string $scope, ?string $expiresAt): string
     {
-        $plain = 'ruweb_mcp_'.Str::random(48);
+        $plain = 'suweb_mcp_'.Str::random(48);
         $user->mcpApiKeys()->create(['name' => $name, 'scope' => $scope, 'expires_at' => $expiresAt, 'key_hash' => hash('sha256', $plain)]);
 
         return $plain;

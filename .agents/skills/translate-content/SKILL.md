@@ -1,6 +1,6 @@
 ---
 name: translate-content
-description: Translates a page, post or taxonomy of ruweb-cms into another locale following the editorial schema — translatable, preserve, remap and localized_media paths, fingerprint and localized slug and SEO. Use when the user asks to translate content or create a translation ("traducí la home al inglés", "create the English version of this page").
+description: Translates a page, post or taxonomy of suweb-cms into another locale following the editorial schema — translatable, preserve, remap and localized_media paths, fingerprint and localized slug and SEO. Use when the user asks to translate content or create a translation ("traducí la home al inglés", "create the English version of this page").
 ---
 
 # Translate Content

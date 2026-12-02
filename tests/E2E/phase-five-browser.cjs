@@ -10,7 +10,7 @@ const base = 'http://127.0.0.1:8018';
 assert(['proposal', 'restored'].includes(stage));
 const manifest = JSON.parse(fs.readFileSync(path.join(storage, 'manifest.json')));
 assert.equal(manifest.database, process.env.PHASE0_DATABASE);
-assert(/^ruweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
+assert(/^suweb_phase0_[a-f0-9]{12}$/.test(manifest.database));
 const fixture = JSON.parse(fs.readFileSync(path.join(storage, 'phase-five-fixture.json')));
 assert.equal(fixture.profile, profile);
 assert(!fs.existsSync('public/hot'));

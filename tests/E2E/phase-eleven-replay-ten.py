@@ -6,7 +6,7 @@ import json,os,subprocess,sys,tempfile
 from pathlib import Path
 root=Path.cwd().resolve();out=root/'docs/plans/phase-11-evidence/accumulated10';out.mkdir(parents=True,exist_ok=True)
 def adapted(text):
- return text.replace('/tmp/ruweb-phase10-state.json','/tmp/ruweb-phase11-replay10-state.json').replace('docs/plans/phase-10-evidence','docs/plans/phase-11-evidence/accumulated10').replace('8018','8034').replace('8019','8035')
+ return text.replace('/tmp/suweb-phase10-state.json','/tmp/suweb-phase11-replay10-state.json').replace('docs/plans/phase-10-evidence','docs/plans/phase-11-evidence/accumulated10').replace('8018','8034').replace('8019','8035')
 action=sys.argv[1]
 if action in ['browser','http']:
  name='phase-ten-browser.cjs' if action=='browser' else 'phase-ten-http.py';suffix='.cjs'if action=='browser'else'.py'

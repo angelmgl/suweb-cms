@@ -118,7 +118,7 @@ class McpSiteManagementTest extends TestCase
         $this->assertSame(['Cliente', 'Cliente'], [Setting::get('site_name'), Setting::getLocalized('site_name', 'en')]);
 
         $reset = $this->rpcData($this->rpc('settings_reset', ['keys' => ['site_name', 'footer_credit_enabled']]))['data'];
-        $this->assertSame(['Rüweb', false], [collect($reset)->firstWhere('key', 'site_name')['value'], collect($reset)->firstWhere('key', 'footer_credit_enabled')['value']]);
+        $this->assertSame(['Suweb', false], [collect($reset)->firstWhere('key', 'site_name')['value'], collect($reset)->firstWhere('key', 'footer_credit_enabled')['value']]);
         $this->rpc('settings_reset', ['keys' => ['brevo_api_key']])->assertOk()->assertJsonPath('error.code', -32602);
         $this->rpc('settings_reset', ['keys' => ['homepage_translation_group_id']])->assertOk()->assertJsonPath('error.code', -32602);
     }
